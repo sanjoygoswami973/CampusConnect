@@ -3,6 +3,7 @@ package com.example.campusconnect
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputFilter
+import android.view.View
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
@@ -26,9 +27,19 @@ class RegisterActivity : AppCompatActivity() {
         val email = findViewById<EditText>(R.id.email)
         val password = findViewById<EditText>(R.id.password)
         val mobile = findViewById<EditText>(R.id.mobile)
+        val mobileHelper = findViewById<TextView>(R.id.mobileHelper)
 
-        // 🔥 LIMIT INPUT TO 11 DIGITS
+        // 🔥 LIMIT INPUT TO 11 DIGITS (Max length for Bangladeshi numbers)
         mobile.filters = arrayOf(InputFilter.LengthFilter(11))
+
+        // 🔥 SHOW HELPER ON FOCUS
+        mobile.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus) {
+                mobileHelper.visibility = View.VISIBLE
+            } else {
+                mobileHelper.visibility = View.GONE
+            }
+        }
 
         val courseSpinner = findViewById<Spinner>(R.id.courseSpinner)
         val deptSpinner = findViewById<Spinner>(R.id.deptSpinner)
@@ -77,9 +88,9 @@ class RegisterActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // 🔥 MOBILE VALIDATION (Exactly 11 digits)
-            if (userMobile.length != 11) {
-                mobile.error = "Mobile number must be 11 digits"
+            // 🔥 MOBILE VALIDATION (10 or 11 digits)
+            if (userMobile.length !in 10..11) {
+                mobile.error = "Enter 10–11 digit mobile number (India: 10, Bangladesh: 11)"
                 Toast.makeText(this, "Invalid Mobile Number", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }

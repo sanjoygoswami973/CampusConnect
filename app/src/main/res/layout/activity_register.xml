@@ -63,6 +63,17 @@
             android:padding="12dp"
             android:layout_marginTop="10dp" />
 
+        <!-- Mobile Helper Message -->
+        <TextView
+            android:id="@+id/mobileHelper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter a 10–11 digit mobile number (India: 10 digits, Bangladesh: 11 digits)"
+            android:textSize="12sp"
+            android:textColor="@color/purple_700"
+            android:layout_marginTop="4dp"
+            android:visibility="gone" />
+
         <!-- Course Dropdown -->
         <Spinner
             android:id="@+id/courseSpinner"
